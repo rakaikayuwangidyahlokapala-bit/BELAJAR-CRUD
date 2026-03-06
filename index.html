@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+  
+    body {
+        background: linear-gradient(to bottom, #E0F6FF, #B3E5FC);
+        font-family: 'Arial', sans-serif;    
+        padding: 20px;
+        color: #333;
+    }
+
+    input {
+        display: block;    
+        margin-bottom: 10px;
+        padding: 10px;        
+        width: 250px;
+        border: 2px solid #4682B4;
+        border-radius: 5px;
+        font-size: 16px;
+        background-color: #FFF;
+        transition: all 0.3s ease;
+    }
+
+    input:hover {
+        border-color: #FF69B4;
+        box-shadow: 0 0 12px rgba(255, 105, 180, 0.5);
+        background-color: rgba(255, 105, 180, 0.05);
+        transform: scale(1.02);
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #FF1493;
+        box-shadow: 0 0 12px rgba(255, 20, 147, 0.5);
+    }
+
+    button {
+        background-color: #FF69B4;
+        border: 2px solid #000;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #FF1493;
+        border-color: #333;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transform: translateY(-2px);
+    }
+
+    .hapus-btn {
+        background-color: #87CEEB;
+        color: #FF69B4;
+    }
+
+    .hapus-btn:hover {
+        background-color: #4682B4;
+        color: #FFF;
+    }
+
+    .form-group, .hasil-item {
+        background-color: #FFF;
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    #editFormContainer {
+        display: none;      
+        background-color: #B0E0E6;
+        border: 5px solid #87CEEB;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    #submitBtn {
+        display: none;
+        background-color: #FF69B4;
+        color: white;
+        margin-top: 20px;
+    }
+
+    .update-btn, .cancel-btn, .hasil-btn {
+        margin-right: 10px;
+        margin-top: 10px;
+    }
+
+    .update-btn:hover {
+        background-color: #32CD32;
+    }
+
+    .cancel-btn:hover {
+        background-color: #DC143C;
+    }
+
+    .center-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .center-container input {
+        display: inline-block;
+        margin: 0 auto 10px auto;
+    }
+
+    .center-container button {
+        display: inline-block;
+        margin: 0 10px;
+    }
+</style>
+</head>
+<body>
+    <div class="center-container">
+        <h1>Masukan jumlah murid</h1>
+        <input type="number" id="jumlahMurid" placeholder="Jumlah Murid">
+        <button onclick="jumlah()">Tentukan Jumlah</button>
+    </div>
+
+        <div id="formContainer"></div>
+
+        <div id="editFormContainer" class="edit center-container">
+            <h3>Edit Data Murid</h3>
+            <input type="hidden" id="editIndex">
+            <input type="text" id="editNama" placeholder="Nama Baru" class="edit-input">
+            <input type="text" id="editKelas" placeholder="Kelas Baru" class="edit-input">
+            <input type="number" id="editNilai" placeholder="Nilai Baru" class="edit-input">
+            <button onclick="saveUpdate()" class="update-btn">Update</button>
+            <button onclick="cancelEdit()" class="cancel-btn">Batal</button>
+        </div>
+
+    <div class="center-container">
+        <h1>Hasilnya</h1>
+        <div id="hasil"></div>
+
+        <button id="submitBtn" onclick="showData()">Masukan Data</button>
+    </div>
+    </div>
+
+<script>
+
+   let dataSiswa = [];
+
+    function jumlah(){
+        let jumlah = Number(document.getElementById("jumlahMurid").value);
+        
+        if (jumlah <= 0 || isNaN(jumlah)) {
+            alert("Masukkan jumlah murid yang valid!");
+            return;
+        }
+
+        let formContainer = document.getElementById("formContainer");
+        formContainer.innerHTML = "<div class='center-container'><h3>Masukan data murid</h3></div><div class='form-list'>";
+
+        for (let i = 0; i < jumlah; i++) {
+            formContainer.innerHTML += `
+                <div class="form-group">
+                    <h4>Murid ${i + 1}</h4>
+                    <input type="text" id="nama${i}" placeholder="Nama Murid ${i + 1}" class="form-input">
+                    <input type="text" id="kelas${i}" placeholder="Kelas Murid ${i + 1}" class="form-input">
+                    <input type="number" id="nilai${i}" placeholder="Nilai Murid ${i + 1}" class="form-input">
+                </div>
+            `;
+        }
+
+        formContainer.innerHTML += "</div>";
+
+        document.getElementById("submitBtn").style.display
+
+        = "inline-block";
+    }
+
+    function showData(){
+        let jumlah = Number(document.getElementById("jumlahMurid").value);
+        dataSiswa = [];
+
+        for (let i = 0; i < jumlah; i++) {
+            let namaInput = document.getElementById(`nama${i}`).value;
+            let kelasInput = document.getElementById(`kelas${i}`).value;
+            let nilaiInput = Number(document.getElementById(`nilai${i}`).value);
+
+            
+
+            dataSiswa.push({
+                nama2: namaInput,
+                kelas2: kelasInput,
+                nilai2: nilaiInput,
+                getBio() {
+                    return `Nama: ${this.nama2}<br>Kelas: ${this.kelas2}<br>Nilai: ${this.nilai2}`;
+                },
+                getLulus() {
+                    return this.nilai2 >= 74 ? "Lulus" : "Tidak Lulus";
+                },
+
+                getgrade() {
+                    if (this.nilai2 > 90 && this.nilai2 <= 100) {
+                        return "A";
+                    } else if (this.nilai2 >= 80 && this.nilai2 <= 90) {
+                        return "B";
+                    } else if (this.nilai2 >= 75 && this.nilai2 <= 79) {
+                        return "C";
+                    } else {
+                        return "D";
+                    }
+                }
+            });
+        }
+        renderHasil();
+    }
+
+    function renderHasil() {
+        let hasilContainer = document.getElementById("hasil");
+        hasilContainer.innerHTML = "";
+
+        dataSiswa.forEach((siswa, index) => {
+            hasilContainer.innerHTML += `
+                <div class="hasil-item">
+                    ${siswa.getBio()}<br>
+                    Status: ${siswa.getLulus()}<br>
+                    Grade: ${siswa.getgrade()}<br>
+                    <button onclick="editData(${index})" class="hasil-btn">Edit</button>
+                    <button onclick="deleteData(${index})" class="hasil-btn hapus-btn">Hapus</button>
+                    <br>=================================</div>
+            `;
+        });
+    }
+
+    function deleteData(index) {
+        if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
+            dataSiswa.splice(index, 1);
+            renderHasil();
+        }
+    }
+
+    function editData(index) {
+        let siswa = dataSiswa[index];
+        document.getElementById("editFormContainer").style.display = "block";
+        document.getElementById("editIndex").value = index;
+        document.getElementById("editNama").value = siswa.nama2;
+        document.getElementById("editKelas").value = siswa.kelas2;
+        document.getElementById("editNilai").value = siswa.nilai2;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveUpdate() {
+        let index = document.getElementById("editIndex").value;
+        
+        dataSiswa[index].nama2 = document.getElementById("editNama").value;
+        dataSiswa[index].kelas2 = document.getElementById("editKelas").value;
+        dataSiswa[index].nilai2 = Number(document.getElementById("editNilai").value);
+
+        document.getElementById("editFormContainer").style.display = "none";
+        renderHasil();
+    }
+
+    function cancelEdit() {
+        document.getElementById("editFormContainer").style.display = "none";
+    }
+
+
+
+
+</script>
+</body>
+</html>
